@@ -101,15 +101,6 @@
 				{/if}
 			</Sidebar.MenuItem>
 		</Sidebar.Menu>
-
-		<Sidebar.MenuItem class="text-muted-foreground mx-2 mt-auto rounded-md border p-3 text-xs">
-			{#if demo}
-				You're viewing made-up grades. Nothing here comes from a real account.
-			{:else}
-				Your login is saved in this browser. Grades aren't stored on the server.
-			{/if}
-			<a href="/privacy" class="mt-1 block underline">Privacy</a>
-		</Sidebar.MenuItem>
 	</Sidebar.Content>
 
 	<Sidebar.Footer>
@@ -135,18 +126,18 @@
 								<SunIcon
 									class="absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
 								/>
-								{mode.current === 'light' ? 'Dark Mode' : 'Light Mode'}
+								{mode.current === 'light' ? 'Dark mode' : 'Light mode'}
 							</DropdownMenu.Item>
 
 							{#if demo}
 								<DropdownMenu.Item onclick={leaveDemo} class="h-9">
 									<LogOutIcon />
-									Exit Demo
+									Exit demo
 								</DropdownMenu.Item>
 							{:else}
 								<DropdownMenu.Item onclick={logOut} class="h-9">
 									<LogOutIcon />
-									Log Out
+									Log out
 								</DropdownMenu.Item>
 							{/if}
 						</DropdownMenu.Content>

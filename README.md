@@ -66,7 +66,7 @@ Runtime environment variables, all optional:
 
 ## Privacy
 
-Cairn has no database, analytics or tracking. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log Out** removes them. The full explanation is on the app's `/privacy` page.
+Cairn has no database, analytics or tracking. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log out** removes them. The full explanation is on the app's `/privacy` page.
 
 Whoever runs a copy of Cairn can see what passes through their server. It's meant for personal or household use.
 

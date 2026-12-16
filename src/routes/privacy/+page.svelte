@@ -17,13 +17,8 @@
 		<h1 class="max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">
 			How {brand} handles your data
 		</h1>
-		<p class="text-muted-foreground mt-4 max-w-2xl">
-			{brand} is self-hosted: each copy runs on a server operated by whoever set it up, often the
-			student or their family. There is no central {brand} service. This page describes what the app
-			itself does; the person running your copy can see anything that passes through their server.
-		</p>
 
-		<div class="text-tertiary-foreground mt-12 max-w-3xl">
+		<div class="text-tertiary-foreground mt-8 max-w-3xl">
 			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
 				<h2 class="text-foreground font-semibold">Logging in</h2>
 				<div class="space-y-2">
@@ -73,7 +68,7 @@
 							email addresses, so they appear instantly when you reopen the app.
 						</li>
 						<li>
-							<strong>Log Out removes all of this.</strong> Use it on any computer you share.
+							<strong>Log out removes all of this.</strong> Use it on any computer you share.
 						</li>
 						<li>
 							The server sets one cookie, an anonymous session ID that can't be read by scripts. Your
