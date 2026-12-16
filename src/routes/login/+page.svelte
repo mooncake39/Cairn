@@ -18,6 +18,7 @@
 	import AlertCircleIcon from '@lucide/svelte/icons/alert-circle';
 	import LogInIcon from '@lucide/svelte/icons/log-in';
 	import Logo from '#lib/components/Logo.svelte';
+	import GradesPreview from './GradesPreview.svelte';
 	import { onMount } from 'svelte';
 	import { fly } from 'svelte/transition';
 
@@ -94,76 +95,103 @@
 {/if}
 
 <div class="flex min-h-screen flex-col">
-	<main class="flex grow items-center justify-center">
-		<form onsubmit={submit} class="m-4 flex w-full max-w-md flex-col gap-4">
-			<div class="mb-4 flex flex-col items-center gap-2">
-				<Logo class="h-8 w-8" />
-				<h1 class="text-xl font-bold">Log in to {brand}</h1>
+	<header class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+		<span class="flex items-center gap-2">
+			<Logo class="size-7" />
+			<span class="text-lg font-semibold tracking-tight">{brand.toLowerCase()}</span>
+		</span>
+		<a href="/privacy" class="text-muted-foreground hover:text-foreground text-sm">Privacy</a>
+	</header>
+
+	<main
+		class="mx-auto grid w-full max-w-5xl grow items-center gap-10 px-5 pt-6 pb-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16"
+	>
+		<section>
+			<h1 class="max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">
+				A clearer view of your StudentVUE grades.
+			</h1>
+			<p class="text-muted-foreground mt-4 max-w-lg">
+				{brand} shows your grades for every class, how each assignment moved them, and what you'd need
+				on the next test to hit your goal. It runs on its own server, with no ads or tracking.
+			</p>
+			<div class="mt-8 hidden max-w-lg sm:block">
+				<GradesPreview />
 			</div>
+		</section>
 
-			<Field.Group>
-				<Field.Field>
-					<Field.Label for="district">District</Field.Label>
-					<Input
-						type="text"
-						id="district"
-						placeholder={data.defaultDistrict || 'xx-district-psv'}
-						required={!data.defaultDistrict}
-						autocomplete="on"
-						autocorrect="off"
-						bind:value={district}
-					/>
-					<Field.Description>
-						The part before <code>.edupoint.com</code> in your portal's address, or paste the whole
-						portal link.{#if data.defaultDistrict}
-							Leave blank for {data.defaultDistrict}.{/if}
-					</Field.Description>
-				</Field.Field>
+		<section class="bg-card/40 rounded-xl border p-6">
+			<h2 class="text-xl font-semibold tracking-tight">Log in</h2>
+			<p class="text-muted-foreground mt-1 mb-6 text-sm">With your district's StudentVUE account.</p>
 
-				<Field.Field>
-					<Field.Label for="username">Username</Field.Label>
-					<Input id="username" type="text" bind:value={username} autocomplete="username" required />
-				</Field.Field>
+			<form onsubmit={submit}>
+				<Field.Group class="gap-5">
+					<Field.Field>
+						<Field.Label for="district">District</Field.Label>
+						<Input
+							type="text"
+							id="district"
+							placeholder={data.defaultDistrict || 'xx-district-psv'}
+							required={!data.defaultDistrict}
+							autocomplete="on"
+							autocorrect="off"
+							bind:value={district}
+						/>
+						<Field.Description class="text-xs">
+							The part before <code>.edupoint.com</code> in your portal's address, or paste the whole
+							portal link.{#if data.defaultDistrict}
+								Leave blank for {data.defaultDistrict}.{/if}
+						</Field.Description>
+					</Field.Field>
 
-				<Field.Field>
-					<Field.Label for="password">Password</Field.Label>
-					<Input
-						type="password"
-						id="password"
-						bind:value={password}
-						autocomplete="current-password"
-						required
-					/>
-					<Field.Description>
-						Sent to this app's own server to log in to your district portal, and saved in this browser
-						so the app can reconnect when its session expires. Log out to remove it.
-					</Field.Description>
-				</Field.Field>
+					<Field.Field>
+						<Field.Label for="username">Username</Field.Label>
+						<Input id="username" type="text" bind:value={username} autocomplete="username" required />
+					</Field.Field>
 
-				<Field.Field orientation="horizontal" class="items-center">
-					<Checkbox name="disclaimer" id="disclaimer" required />
+					<Field.Field>
+						<Field.Label for="password">Password</Field.Label>
+						<Input
+							type="password"
+							id="password"
+							bind:value={password}
+							autocomplete="current-password"
+							required
+						/>
+						<Field.Description class="text-xs">
+							Sent to this app's own server to log in to your district portal, and saved in this
+							browser so the app can reconnect when its session expires. Log out to remove it.
+						</Field.Description>
+					</Field.Field>
 
-					<Field.Label for="disclaimer" class="text-tertiary-foreground text-xs">
-						I understand that {brand} is an independent, unofficial tool and is not affiliated with or
-						endorsed by Edupoint Educational Systems LLC. Use of my district's portal is subject to
-						Edupoint Educational Systems LLC's terms of service, and I am responsible for ensuring my
-						use complies with those terms.
-					</Field.Label>
-				</Field.Field>
+					<Field.Field orientation="horizontal" class="items-start">
+						<Checkbox name="disclaimer" id="disclaimer" required class="mt-0.5" />
+						<Field.Label
+							for="disclaimer"
+							class="text-muted-foreground text-xs leading-relaxed font-normal"
+						>
+							I understand that {brand} is an independent, unofficial tool and is not affiliated with or
+							endorsed by Edupoint Educational Systems LLC. Use of my district's portal is subject to
+							Edupoint Educational Systems LLC's terms of service, and I am responsible for ensuring my
+							use complies with those terms.
+						</Field.Label>
+					</Field.Field>
 
-				<Field.Field>
-					<Button type="submit" class="w-full" variant="card" disabled={loggingIn}>
+					<Button type="submit" class="w-full" disabled={loggingIn}>
 						<LogInIcon class="h-4 w-4" /> Log in
 					</Button>
-					<Button type="button" variant="ghost" class="w-full" onclick={openDemo}>
-						Try the demo with made-up grades
-					</Button>
-				</Field.Field>
-			</Field.Group>
+				</Field.Group>
+			</form>
 
-			<p class="text-muted-foreground text-center text-xs">
-				<a href="/privacy" class="underline">How {brand} handles your data</a>
+			<p class="text-muted-foreground mt-6 border-t pt-5 text-sm">
+				No account?
+				<button
+					type="button"
+					class="text-foreground underline decoration-[#F0724E] decoration-2 underline-offset-4 hover:decoration-[3px]"
+					onclick={openDemo}
+				>
+					Try the demo</button
+				>.
 			</p>
-		</form>
+		</section>
 	</main>
 </div>
