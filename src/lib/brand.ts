@@ -3,4 +3,4 @@
 export const brand = 'Cairn';
 
 /** Where the source code lives. */
-export const repoUrl = 'https://github.com/mooncake39/gradecompassAPP';
+export const repoUrl = 'https://github.com/mooncake39/Cairn';

@@ -2,7 +2,7 @@
 
 A self-hosted grade viewer and calculator for StudentVUE. Log in with your district account to see your grades for every class, how each assignment moved them, and what you'd need on the next test.
 
-Source: https://github.com/mooncake39/gradecompassAPP
+Source: https://github.com/mooncake39/Cairn
 
 ## Features
 
