@@ -53,13 +53,13 @@
 <Sidebar.Root>
 	<Sidebar.Header>
 		<Sidebar.MenuItem>
-			<div class="m-2 flex flex-row items-center">
+			<a href="/grades" class="m-2 flex flex-row items-center">
 				<Logo class="size-6" />
 				<span class="ml-2 text-lg font-bold tracking-tight">
 					{brand}
 					{#if demo}<span class="text-muted-foreground">Demo</span>{/if}
 				</span>
-			</div>
+			</a>
 		</Sidebar.MenuItem>
 	</Sidebar.Header>
 
@@ -106,8 +106,7 @@
 			{#if demo}
 				You're viewing made-up grades. Nothing here comes from a real account.
 			{:else}
-				Your login is saved in this browser so it can reconnect to your district portal. Grades pass
-				through this app's own server and aren't stored there.
+				Your login is saved in this browser. Grades aren't stored on the server.
 			{/if}
 			<a href="/privacy" class="mt-1 block underline">Privacy</a>
 		</Sidebar.MenuItem>

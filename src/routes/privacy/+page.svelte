@@ -1,32 +1,32 @@
 <script lang="ts">
-	// Layout adapted from GradeCompass's privacy page (MIT, see LICENSE-gradecompass.txt).
+	// Content adapted from GradeCompass's privacy page (MIT, see LICENSE-gradecompass.txt).
 	import { brand } from '#lib/brand.ts';
-	import Logo from '#lib/components/Logo.svelte';
-	import { Button } from '#lib/components/ui/button/index.ts';
-	import * as Card from '#lib/components/ui/card/index.ts';
+	import SiteHeader from '#lib/components/SiteHeader.svelte';
 </script>
 
 <svelte:head>
 	<title>Privacy - {brand}</title>
 </svelte:head>
 
-<div class="flex min-h-screen flex-col items-center">
-	<main class="flex grow items-center">
-		<Card.Root class="m-4 max-w-2xl">
-			<Card.Header class="flex flex-row items-center gap-3">
-				<Logo class="size-8 shrink-0" />
-				<Card.Title class="text-xl">How {brand} handles your data</Card.Title>
-			</Card.Header>
+<div class="flex min-h-screen flex-col">
+	<SiteHeader>
+		<a href="/" class="text-muted-foreground hover:text-foreground text-sm">Log in</a>
+	</SiteHeader>
 
-			<Card.Content class="text-tertiary-foreground space-y-6">
-				<p>
-					{brand} is self-hosted: each copy runs on a server operated by whoever set it up, often the
-					student or their family. There is no central {brand} service. This page describes what the app
-					itself does; the person running your copy can see anything that passes through their server.
-				</p>
+	<main class="mx-auto w-full max-w-5xl px-5 pt-6 pb-20 sm:px-8">
+		<h1 class="max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">
+			How {brand} handles your data
+		</h1>
+		<p class="text-muted-foreground mt-4 max-w-2xl">
+			{brand} is self-hosted: each copy runs on a server operated by whoever set it up, often the
+			student or their family. There is no central {brand} service. This page describes what the app
+			itself does; the person running your copy can see anything that passes through their server.
+		</p>
 
-				<section class="space-y-2">
-					<h2 class="text-secondary-foreground font-semibold">Logging in</h2>
+		<div class="text-tertiary-foreground mt-12 max-w-3xl">
+			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+				<h2 class="text-foreground font-semibold">Logging in</h2>
+				<div class="space-y-2">
 					<p>
 						Your district, username and password are sent to this app's server, which uses them to log in
 						to your district's StudentVUE portal. Your district's portal doesn't let a web page read
@@ -35,10 +35,12 @@
 					<p>
 						The server never saves your password. It keeps only the portal's login session, in memory.
 					</p>
-				</section>
+				</div>
+			</section>
 
-				<section class="space-y-2">
-					<h2 class="text-secondary-foreground font-semibold">On the server</h2>
+			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+				<h2 class="text-foreground font-semibold">On the server</h2>
+				<div class="space-y-2">
 					<ul class="list-disc space-y-1 pl-5">
 						<li>
 							Your grades are fetched from the portal when you open the app and about once a minute
@@ -54,10 +56,12 @@
 							usernames, passwords, names or grades.
 						</li>
 					</ul>
-				</section>
+				</div>
+			</section>
 
-				<section class="space-y-2">
-					<h2 class="text-secondary-foreground font-semibold">In your browser</h2>
+			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+				<h2 class="text-foreground font-semibold">In your browser</h2>
+				<div class="space-y-2">
 					<ul class="list-disc space-y-1 pl-5">
 						<li>
 							Your district, username and password are saved in this browser's local storage, so the app
@@ -76,29 +80,31 @@
 							light or dark mode choice is also remembered.
 						</li>
 					</ul>
-				</section>
+				</div>
+			</section>
 
-				<section class="space-y-2">
-					<h2 class="text-secondary-foreground font-semibold">No tracking</h2>
+			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+				<h2 class="text-foreground font-semibold">No tracking</h2>
+				<div class="space-y-2">
 					<p>
 						{brand} has no analytics, ads or tracking, and the page loads nothing from other websites (its
 						font is bundled with the app). The only outside service it contacts is your district's portal.
 					</p>
-				</section>
+				</div>
+			</section>
 
-				<section class="space-y-2">
-					<h2 class="text-secondary-foreground font-semibold">Demo mode</h2>
+			<section class="grid gap-2 border-t py-6 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-8">
+				<h2 class="text-foreground font-semibold">Demo mode</h2>
+				<div class="space-y-2">
 					<p>The demo shows made-up grades. It doesn't use a login or contact any district portal.</p>
-				</section>
+				</div>
+			</section>
 
-				<p class="text-xs">
-					{brand} is an independent, unofficial tool. It is not affiliated with or endorsed by Edupoint
-					Educational Systems LLC or your school district. Use of your district's portal is subject to its
-					terms of service. Questions about your copy of {brand}? Ask whoever runs it.
-				</p>
-
-				<Button href="/" variant="outline">Back to {brand}</Button>
-			</Card.Content>
-		</Card.Root>
+			<p class="text-muted-foreground border-t pt-6 text-xs">
+				{brand} is an independent, unofficial tool. It is not affiliated with or endorsed by Edupoint
+				Educational Systems LLC or your school district. Use of your district's portal is subject to its
+				terms of service. Questions about your copy of {brand}? Ask whoever runs it.
+			</p>
+		</div>
 	</main>
 </div>

@@ -7,7 +7,8 @@
 	let { children } = $props();
 </script>
 
-<ModeWatcher />
+<!-- Light by default; the choice made with the mode toggle is remembered. -->
+<ModeWatcher defaultMode="light" modeStorageKey="cairn-mode" />
 
 <Toaster />
 
