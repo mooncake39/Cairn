@@ -25,7 +25,7 @@ texts are in this repository and must stay with the code.
 Packages installed from npm (for example bits-ui, layerchart, mode-watcher, svelte-sonner,
 @number-flow/svelte, Lucide icons (ISC) and the Inter font via @fontsource (SIL OFL 1.1))
 are not copied into this repository. Each ships its own license in `node_modules`; keep
-those files when distributing a build or Docker image.
+those files when distributing a build.
 
 ## Edupoint
 
