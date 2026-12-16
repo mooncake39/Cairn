@@ -3,10 +3,6 @@
 // Changed: _ScoreType widened from the literal 'Raw Score' to string; _StudentName and
 // Mark._ScoreScale added.
 
-export interface GradebookResult {
-	Gradebook: Gradebook;
-}
-
 export interface Gradebook {
 	ReportingPeriods: ReportingPeriods;
 	ReportingPeriod: ReportPeriod;

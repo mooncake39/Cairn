@@ -8,3 +8,6 @@ build
 
 # Dev-only capture script and its output (real grade data). Never commit.
 /capture/
+
+# Local Claude Code settings
+.claude/

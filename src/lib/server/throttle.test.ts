@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { AttemptThrottle, accountKey } from './throttle';
+import { AttemptThrottle, WindowLimit, accountKey } from './throttle';
 
 function clock(start = 0) {
 	let t = start;
@@ -53,4 +53,22 @@ test('accountKey ignores capitals and surrounding spaces in the username', () =>
 		accountKey('https://d.edupoint.com', 'sam.student')
 	);
 	expect(accountKey('https://a.edupoint.com', 'sam')).not.toBe(accountKey('https://b.edupoint.com', 'sam'));
+});
+
+test('window limit allows max attempts per window, then asks to wait', () => {
+	const c = clock();
+	const limit = new WindowLimit(3, 60_000, c.now);
+	expect(limit.take('ip')).toBe(0);
+	expect(limit.take('ip')).toBe(0);
+	expect(limit.take('ip')).toBe(0);
+	c.advance(10_000);
+	expect(limit.take('ip')).toBe(50_000);
+	expect(limit.take('other')).toBe(0);
+	c.advance(50_000);
+	expect(limit.take('ip')).toBe(0);
+	limit.sweep();
+	expect(limit.size).toBe(2);
+	c.advance(60_000);
+	limit.sweep();
+	expect(limit.size).toBe(0);
 });

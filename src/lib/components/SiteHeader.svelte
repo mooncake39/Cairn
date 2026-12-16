@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Top bar for the public pages (login, privacy): logo and wordmark on the
-	// left, then whatever links the page passes in and a light/dark toggle.
-	import { brand } from '#lib/brand.ts';
+	// left, then the page's own links, the GitHub link and a light/dark toggle.
+	import { brand, repoUrl } from '#lib/brand.ts';
 	import Logo from '#lib/components/Logo.svelte';
 	import { buttonVariants } from '#lib/components/ui/button/index.ts';
 	import MoonIcon from '@lucide/svelte/icons/moon';
@@ -20,6 +20,7 @@
 	</a>
 	<div class="flex items-center gap-3">
 		{@render children?.()}
+		<a href={repoUrl} class="text-muted-foreground hover:text-foreground text-sm">GitHub</a>
 		<button
 			type="button"
 			onclick={toggleMode}

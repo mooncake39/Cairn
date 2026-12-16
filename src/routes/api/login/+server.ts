@@ -1,8 +1,21 @@
 import { cookieSecure, startSession } from '#lib/server/auth.ts';
 import { json } from '@sveltejs/kit';
 
+/**
+ * The visitor's address for the per-address login limit. With ADDRESS_HEADER set,
+ * the Node adapter throws when a request lacks that header (e.g. one that skipped the
+ * proxy); those share one bucket instead of failing the login.
+ */
+function clientAddress(getClientAddress: () => string) {
+	try {
+		return getClientAddress();
+	} catch {
+		return 'no-address-header';
+	}
+}
+
 /** POST {district, username, password} → 200 {ok: true} | 400/401 {kind, error} | 429 (wait, see Retry-After). */
-export const POST = async ({ request, cookies, url }) => {
+export const POST = async ({ request, cookies, url, getClientAddress }) => {
 	let body: { district?: string; username?: string; password?: string };
 	try {
 		body = await request.json();
@@ -10,7 +23,7 @@ export const POST = async ({ request, cookies, url }) => {
 		return json({ kind: 'missing_fields', error: 'Expected a JSON body' }, { status: 400 });
 	}
 
-	const failure = await startSession(body, cookies, cookieSecure(url));
+	const failure = await startSession(body, cookies, cookieSecure(url), clientAddress(getClientAddress));
 	if (failure?.kind === 'rate_limited')
 		return json(failure, {
 			status: 429,

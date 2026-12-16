@@ -8,7 +8,7 @@ texts are in this repository and must stay with the code.
 - Source: https://github.com/PurelyAnecdotal/gradecompass
 - License: MIT, Copyright (c) 2026 The GradeCompass Authors. See `LICENSE-gradecompass.txt`.
 - Used for: the grade calculation engine (`src/lib/grades/assignments.ts`), the `Gradebook`
-  data types, the grades pages and their components, the login page layout, shared
+  data types, the grades pages and their components, the login page's logic, shared
   components, the theme (`src/app.css`) and helpers. Each such file says so in its header.
 - This app is not affiliated with or endorsed by GradeCompass.
 

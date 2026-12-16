@@ -5,7 +5,7 @@ import type { Cookies } from '@sveltejs/kit';
 import { normalizeDistrictUrl } from './district';
 import { login, LoginError } from './portal/login';
 import { createSession } from './sessions';
-import { accountKey, loginThrottle } from './throttle';
+import { accountKey, ipLoginLimit, loginThrottle } from './throttle';
 
 /**
  * Whether the session cookie gets the Secure flag. Defaults to whether the request
@@ -30,7 +30,8 @@ export type LoginFailure = {
 export async function startSession(
 	input: { district?: string; username?: string; password?: string },
 	cookies: Cookies,
-	secure: boolean
+	secure: boolean,
+	clientAddress?: string
 ): Promise<LoginFailure | undefined> {
 	const district = (input.district ?? '').trim();
 	if (!district && !DEFAULT_DISTRICT)
@@ -39,10 +40,19 @@ export async function startSession(
 	if (!base)
 		return {
 			kind: 'invalid_district',
-			error: `Enter a district like xx-district-psv or an https portal URL (received ${JSON.stringify(district)})`
+			error: `Enter what comes before .edupoint.com in your StudentVUE address (received ${JSON.stringify(district)})`
 		};
 	if (!input.username || !input.password)
 		return { kind: 'missing_fields', error: 'Enter your username and password' };
+
+	// Too many attempts from one address (e.g. trying many usernames): wait. Never reaches the portal.
+	const ipWaitMs = clientAddress ? ipLoginLimit.take(clientAddress) : 0;
+	if (ipWaitMs > 0)
+		return {
+			kind: 'rate_limited',
+			error: 'Too many login attempts. Try again in a few minutes.',
+			retryAfterSeconds: Math.ceil(ipWaitMs / 1000)
+		};
 
 	// At most one attempt per account every 3 seconds; early ones never reach the portal.
 	const waitMs = loginThrottle.take(accountKey(base, input.username));

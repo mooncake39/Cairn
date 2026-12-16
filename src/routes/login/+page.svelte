@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Layout from GradeCompass's login page (MIT, see LICENSE-gradecompass.txt);
+	// Login logic adapted from GradeCompass's login page (MIT, see LICENSE-gradecompass.txt);
 	// logs in through this app's server and saves the login in this browser.
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';

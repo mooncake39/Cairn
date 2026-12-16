@@ -1,15 +1,18 @@
 # Cairn
 
-A self-hosted StudentVUE grade viewer and calculator. Log in with your district account to see your grades, try hypothetical scores and track changes.
+A self-hosted grade viewer and calculator for StudentVUE. Log in with your district account to see your grades for every class, how each assignment moved them, and what you'd need on the next test.
+
+Source: https://github.com/mooncake39/gradecompassAPP
 
 ## Features
 
 - **Grades list** for each grading period: letter grade, percentage, period, room and teacher per class.
 - **Class pages** with a grade-history chart, assignment cards showing how each one moved your grade, category weights and a category breakdown.
 - **Hypothetical mode**: edit scores or add made-up assignments and see your grade change, plus a target-grade calculator ("what do I need on the next test?").
-- **Auto-refresh** every 5 minutes while the tab is open, with a "Last updated" indicator.
+- **Auto-refresh** every 5 minutes while the tab is open, a "Last updated" indicator and a refresh button.
 - **0–4 rubric classes** shown as a letter and value (e.g. "A 3.8") instead of a percentage.
-- **Stays logged in**: your login is saved in your browser, so the app reconnects by itself when its server session expires.
+- **Stays logged in** until you log out: the login is saved in your browser, and the app reconnects by itself when its server session ends.
+- **Light and dark mode**, light by default.
 - **Demo mode** with made-up grades, no account needed.
 
 ## Quick start
@@ -21,9 +24,11 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173, then log in with your district (the part before `.edupoint.com` in your portal's address, or the full portal link), username and password. Or choose **Try the demo**.
+Open http://localhost:5173 and log in with your district (whatever comes before `.edupoint.com` in your StudentVUE address), username and password. Or choose **Try the demo**.
 
-## Running with Docker
+## Hosting
+
+### With Docker
 
 ```bash
 docker compose up -d --build
@@ -36,12 +41,7 @@ docker build -t cairn .
 docker run -d -p 3000:3000 --restart unless-stopped cairn
 ```
 
-- For anything beyond your own computer, put it behind an **HTTPS** reverse proxy (for example Caddy, nginx or Traefik). The session cookie is marked Secure, which browsers only accept over HTTPS or at `http://localhost`. On a trusted home network without HTTPS, set `SECURE_COOKIE=false` instead.
-- The container reports its health at `/healthz`.
-- Everything is held in memory: restarting the container ends all sessions, and the browser then logs in again on its own.
-- Each account can attempt a login at most once every 3 seconds; extra attempts get HTTP 429 and never reach the district portal.
-
-## Running without Docker
+### Without Docker
 
 ```bash
 npm ci
@@ -49,7 +49,26 @@ npm run build
 PORT=3000 node build
 ```
 
-The same notes apply. Optionally set `ORIGIN` at build time to the public URL (SvelteKit 3 reads it from `paths.origin` when building); the app has no HTML form posts, so it isn't required.
+### Before putting it on a domain
+
+- **Use HTTPS.** Passwords pass through the server, and the session cookie is marked Secure, so logins only stick over HTTPS (or at `http://localhost`). Put Cairn behind a reverse proxy such as Caddy, nginx or Traefik. With Caddy, this is the whole config:
+
+  ```
+  grades.example.com {
+  	reverse_proxy localhost:3000
+  }
+  ```
+
+- **Pass the visitor's address through.** Login attempts are limited per visitor address. Behind a proxy every visitor looks like the proxy unless you set `ADDRESS_HEADER=X-Forwarded-For` (Caddy, nginx and Traefik all send it). Set `XFF_DEPTH` if there is more than one proxy.
+- **Limit who can use it.** By default anyone who finds the site can use it to log in to any StudentVUE district. To allow only your district, set `ALLOWED_DISTRICT_HOSTS`, e.g. `xx-district-psv.edupoint.com`.
+- **Whoever runs a copy can see what passes through it**, including passwords at login. It's meant for personal, family or small-group use.
+
+### What the server does on its own
+
+- Sends security headers on every response: no framing, no MIME sniffing, no referrer, and HSTS over HTTPS.
+- Allows one login attempt per account every 3 seconds, and 30 per visitor address every 10 minutes. Extra attempts get HTTP 429 and never reach the district portal.
+- Keeps everything in memory, with at most 1000 sessions (the least recently used one is dropped first). Restarting ends all sessions, and browsers then log in again on their own.
+- Reports its health at `/healthz`.
 
 ## Configuration
 
@@ -58,17 +77,21 @@ Runtime environment variables, all optional:
 | Variable | Default | Purpose |
 |---|---|---|
 | `PORT` | `3000` | Port the server listens on |
-| `DEFAULT_DISTRICT` | (none) | District to use when the login form's district field is left blank, e.g. `xx-district-psv` |
-| `SESSION_TTL_MINUTES` | `30` | Ends sessions idle for this long |
-| `PORTAL_TIMEOUT_MS` | `20000` | Timeout for each request to the district portal |
+| `DEFAULT_DISTRICT` | (none) | District to use when the login form's district field is left blank |
 | `ALLOWED_DISTRICT_HOSTS` | (any) | Comma-separated portal hosts to allow, e.g. `xx-district-psv.edupoint.com` |
-| `SECURE_COOKIE` | (automatic) | Set to `false` only when serving over plain HTTP on a trusted network |
+| `ADDRESS_HEADER` | (none) | Header holding the visitor's address behind a proxy, usually `X-Forwarded-For` |
+| `XFF_DEPTH` | `1` | Number of trusted proxies in front of Cairn, used with `X-Forwarded-For` |
+| `LOGIN_ATTEMPTS_PER_IP` | `30` | Login attempts allowed per visitor address every 10 minutes |
+| `MAX_SESSIONS` | `1000` | Sessions kept in memory at once |
+| `SESSION_TTL_MINUTES` | `30` | Ends server sessions idle for this long (the browser then logs in again by itself) |
+| `PORTAL_TIMEOUT_MS` | `20000` | Timeout for each request to the district portal |
+| `SECURE_COOKIE` | (automatic) | Set to `false` only when serving over plain HTTP on a trusted home network |
+
+`ORIGIN` can also be set at build time to the public URL; the app has no HTML form posts, so it isn't required.
 
 ## Privacy
 
-Cairn has no database, analytics or tracking. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log out** removes them. The full explanation is on the app's `/privacy` page.
-
-Whoever runs a copy of Cairn can see what passes through their server. It's meant for personal or household use.
+Cairn has no database, analytics or tracking, and loads nothing from other websites. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log out** removes them. The full explanation is on the app's `/privacy` page.
 
 ## Development
 
@@ -92,7 +115,9 @@ npm run convert    # dev-only: convert capture/output/ and check every class gra
   - `schedule.ts`: period, room and teacher email from the class schedule
   - `map.ts`: converts a refresh into GradeCompass's `Gradebook` format
 - `src/lib/server/sessions.ts`: in-memory sessions, a 30-second cache per grading period, one portal refresh at a time per session
+- `src/lib/server/throttle.ts`: login limits per account and per visitor address
 - `src/lib/server/demo.ts`: the made-up demo gradebook
+- `src/hooks.server.ts`: session lookup and security headers
 - `src/lib/grades/`: the grade calculation engine (`assignments.ts`, from GradeCompass), the browser's grade cache and auto-refresh (`catalog*.ts`) and a self-check against the portal's grades (`check.ts`)
 - `src/routes/(authed)/grades/`: the grades list and class pages
 - `src/routes/login`, `src/routes/privacy`, `src/routes/api/`: login page, privacy page and the JSON endpoints (`/api/login`, `/api/gradebook`, `/api/demo/gradebook`)

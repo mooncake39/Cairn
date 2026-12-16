@@ -31,7 +31,18 @@ setInterval(() => {
 	for (const [sid, s] of sessions) if (now - s.lastUsed > TTL_MS) sessions.delete(sid);
 }, 60_000).unref();
 
+/** At most this many sessions in memory (MAX_SESSIONS, default 1000). */
+const MAX_SESSIONS = Number(process.env.MAX_SESSIONS) || 1000;
+
 export function createSession(client: PortalClient) {
+	// Full: drop the least recently used one. Its browser just logs in again on its own.
+	if (sessions.size >= MAX_SESSIONS) {
+		let oldest: string | undefined;
+		let oldestUsed = Infinity;
+		for (const [sid, s] of sessions)
+			if (s.lastUsed < oldestUsed) [oldest, oldestUsed] = [sid, s.lastUsed];
+		if (oldest) sessions.delete(oldest);
+	}
 	const sid = randomBytes(32).toString('base64url');
 	sessions.set(sid, { client, lastUsed: Date.now(), cache: new Map() });
 	return sid;
