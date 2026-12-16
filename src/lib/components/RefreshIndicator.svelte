@@ -1,16 +1,19 @@
 <script lang="ts">
-	// From GradeCompass (MIT, see LICENSE-gradecompass.txt); now ticks every second.
+	// From GradeCompass (MIT, see LICENSE-gradecompass.txt); now ticks every second
+	// and refreshes from an icon button that spins while the refresh runs.
 	import { getRelativeTime } from '#lib/format.ts';
 	import ClockIcon from '@lucide/svelte/icons/clock';
+	import RefreshCwIcon from '@lucide/svelte/icons/refresh-cw';
 	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { onMount } from 'svelte';
 
 	interface Props {
 		lastRefresh: number;
 		canRefresh: boolean;
+		refreshing?: boolean;
 		refresh: () => unknown;
 	}
-	let { lastRefresh, canRefresh, refresh }: Props = $props();
+	let { lastRefresh, canRefresh, refreshing = false, refresh }: Props = $props();
 
 	// Re-render the relative time every second, not only when lastRefresh changes;
 	// otherwise it stays at "now" and auto-refreshes are invisible.
@@ -25,14 +28,17 @@
 	});
 </script>
 
-<Badge variant="secondary" class="text-tertiary-foreground mx-auto my-2 p-1 px-3 text-sm">
+<Badge variant="secondary" class="text-tertiary-foreground mx-auto my-2 gap-1.5 py-0.5 pr-0.5 pl-3 text-sm">
 	<ClockIcon class="h-4 w-4" />
-	Last updated {label}
+	{refreshing ? 'Refreshing…' : `Last updated ${label}`}
 	<button
-		class={canRefresh ? 'cursor-pointer underline' : 'cursor-not-allowed'}
+		type="button"
 		onclick={refresh}
-		disabled={!canRefresh}
+		disabled={!canRefresh || refreshing}
+		aria-label="Refresh grades"
+		title="Refresh grades"
+		class="hover:bg-background/70 flex size-7 items-center justify-center rounded-full transition-colors disabled:cursor-not-allowed disabled:hover:bg-transparent"
 	>
-		Refresh
+		<RefreshCwIcon class="h-4 w-4 {refreshing ? 'animate-spin' : ''}" />
 	</button>
 </Badge>

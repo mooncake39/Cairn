@@ -38,7 +38,7 @@
 				<div class="space-y-2">
 					<ul class="list-disc space-y-1 pl-5">
 						<li>
-							Your grades are fetched from the portal when you open the app and about once a minute
+							Your grades are fetched from the portal when you open the app and about every 5 minutes
 							while it's open, and kept in the server's memory only while your session is active.
 						</li>
 						<li>

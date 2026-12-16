@@ -76,8 +76,8 @@ export async function getInitialGradebookCatalog(): Promise<GradebookCatalog> {
 	return { recordCache, defaultIndex, canonicalReportPeriodEntries };
 }
 
-/** Matches the 60 s polling interval; older cached periods are refetched when shown. */
-const cacheExpirationTime = 1000 * 60;
+/** Matches the 5-minute polling interval; older cached periods are refetched when shown. */
+const cacheExpirationTime = 5 * 60 * 1000;
 
 export const gradebookRefreshNeeded = (record: GradebookRecord) =>
 	Date.now() - record.lastRefresh > cacheExpirationTime;

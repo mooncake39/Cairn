@@ -7,7 +7,7 @@ A self-hosted StudentVUE grade viewer and calculator. Log in with your district 
 - **Grades list** for each grading period: letter grade, percentage, period, room and teacher per class.
 - **Class pages** with a grade-history chart, assignment cards showing how each one moved your grade, category weights and a category breakdown.
 - **Hypothetical mode**: edit scores or add made-up assignments and see your grade change, plus a target-grade calculator ("what do I need on the next test?").
-- **Auto-refresh** every 60 seconds while the tab is open, with a "Last updated" indicator.
+- **Auto-refresh** every 5 minutes while the tab is open, with a "Last updated" indicator.
 - **0–4 rubric classes** shown as a letter and value (e.g. "A 3.8") instead of a percentage.
 - **Stays logged in**: your login is saved in your browser, so the app reconnects by itself when its server session expires.
 - **Demo mode** with made-up grades, no account needed.

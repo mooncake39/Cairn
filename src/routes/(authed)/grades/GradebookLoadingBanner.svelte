@@ -28,11 +28,11 @@
 
 	<Item.Content>
 		<Item.Title>
-			Loading {loadingReportPeriodName} grades...
+			{loadingReportPeriodName ? `Loading ${loadingReportPeriodName} grades…` : 'Loading your grades…'}
 		</Item.Title>
 
 		<Item.Description>
-			{status}
+			{status === 'Receiving' ? 'Receiving grades' : 'Contacting your district'}
 			<NumberFlow value={stopwatch} suffix="s" />
 		</Item.Description>
 	</Item.Content>

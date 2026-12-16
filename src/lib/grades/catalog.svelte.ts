@@ -137,7 +137,7 @@ export async function switchReportPeriod(options: { overrideIndex?: number; forc
 let backgroundRefreshRunning = false;
 
 /**
- * Refreshes the period being viewed without the loading banner (used by the 60 s
+ * Refreshes the period being viewed without the loading banner (used by the 5-minute
  * auto-refresh). Skips if a visible load is already running. A failed refresh
  * keeps the last data; only an expired login is surfaced.
  */

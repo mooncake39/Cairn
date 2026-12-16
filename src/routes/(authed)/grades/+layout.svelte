@@ -20,6 +20,7 @@
 	import { toast } from 'svelte-sonner';
 	import { fade, fly } from 'svelte/transition';
 	import GradebookLoadingBanner from './GradebookLoadingBanner.svelte';
+	import GradesSkeleton from './GradesSkeleton.svelte';
 
 	let { children } = $props();
 
@@ -49,19 +50,26 @@
 		switchReportPeriod();
 	}
 
-	function refreshGradebook() {
-		switchReportPeriod({
-			overrideIndex: gradebookCatalog?.overrideIndex,
-			forceRefresh: true
-		});
+	// A manual refresh spins the refresh button instead of showing the loading banner.
+	let manualRefreshing = $state(false);
+	async function refreshGradebook() {
+		manualRefreshing = true;
+		try {
+			await switchReportPeriod({
+				overrideIndex: gradebookCatalog?.overrideIndex,
+				forceRefresh: true
+			});
+		} finally {
+			manualRefreshing = false;
+		}
 	}
 
-	const AUTO_REFRESH_MS = 60_000;
+	const AUTO_REFRESH_MS = 5 * 60_000;
 
 	onMount(() => {
 		initializeGradebookCatalog();
 
-		// Auto-refresh the period being viewed every 60 s while the tab is visible.
+		// Auto-refresh the period being viewed every 5 minutes while the tab is visible.
 		const interval = setInterval(() => {
 			if (document.visibilityState === 'visible') void refreshInBackground();
 		}, AUTO_REFRESH_MS);
@@ -94,7 +102,7 @@
 	});
 </script>
 
-{#if (!gradebookCatalog || loadingIndex !== undefined) && loadingError === undefined}
+{#if (!gradebookCatalog || loadingIndex !== undefined) && !manualRefreshing && loadingError === undefined}
 	<div class="flex justify-center" in:fade out:fly={{ y: '-50%' }}>
 		{#key gradebookCatalog?.receivingData}
 			<GradebookLoadingBanner
@@ -108,6 +116,7 @@
 {#if gradebookRecord?.lastRefresh !== undefined}
 	<RefreshIndicator
 		canRefresh={loadingIndex === undefined}
+		refreshing={manualRefreshing}
 		lastRefresh={gradebookRecord.lastRefresh}
 		refresh={refreshGradebook}
 	/>
@@ -148,6 +157,10 @@
 			</Item.Actions>
 		</Item.Root>
 	</div>
+{/if}
+
+{#if gradebookRecord === undefined && loadingError === undefined}
+	<GradesSkeleton />
 {/if}
 
 <svelte:boundary>
