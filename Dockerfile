@@ -1,5 +1,5 @@
-# Waypoint: one Node process, no database. Build:  docker build -t waypoint .
-#                                           Run:    docker run -p 3000:3000 waypoint
+# Cairn: one Node process, no database. Build:  docker build -t cairn .
+#                                           Run:    docker run -p 3000:3000 cairn
 
 FROM node:22-alpine AS build
 WORKDIR /app

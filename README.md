@@ -1,4 +1,4 @@
-# Waypoint
+# Cairn
 
 A self-hosted StudentVUE grade viewer and calculator. Log in with your district account to see your grades, try hypothetical scores and track changes.
 
@@ -29,11 +29,11 @@ Open http://localhost:5173, then log in with your district (the part before `.ed
 docker compose up -d --build
 ```
 
-Waypoint then listens on port 3000. `docker-compose.yml` lists the optional settings. Without Compose:
+Cairn then listens on port 3000. `docker-compose.yml` lists the optional settings. Without Compose:
 
 ```bash
-docker build -t waypoint .
-docker run -d -p 3000:3000 --restart unless-stopped waypoint
+docker build -t cairn .
+docker run -d -p 3000:3000 --restart unless-stopped cairn
 ```
 
 - For anything beyond your own computer, put it behind an **HTTPS** reverse proxy (for example Caddy, nginx or Traefik). The session cookie is marked Secure, which browsers only accept over HTTPS or at `http://localhost`. On a trusted home network without HTTPS, set `SECURE_COOKIE=false` instead.
@@ -66,9 +66,9 @@ Runtime environment variables, all optional:
 
 ## Privacy
 
-Waypoint has no database, analytics or tracking. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log Out** removes them. The full explanation is on the app's `/privacy` page.
+Cairn has no database, analytics or tracking. The server uses your login to fetch grades from your district's portal and keeps them in memory only while your session is active. Your browser saves your login (including the password, in plain text) and your latest grades so the app can reopen instantly and reconnect; **Log Out** removes them. The full explanation is on the app's `/privacy` page.
 
-Whoever runs a copy of Waypoint can see what passes through their server. It's meant for personal or household use.
+Whoever runs a copy of Cairn can see what passes through their server. It's meant for personal or household use.
 
 ## Development
 
@@ -101,8 +101,8 @@ npm run convert    # dev-only: convert capture/output/ and check every class gra
 
 ## Credits and license
 
-Waypoint is MIT-licensed (see `LICENSE`).
+Cairn is MIT-licensed (see `LICENSE`).
 
 It builds on [GradeCompass](https://github.com/PurelyAnecdotal/gradecompass) by The GradeCompass Authors (MIT). Its grade calculation engine, grades pages, theme and several components are reused or adapted here. It also includes UI components from [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte) (MIT). See `THIRD_PARTY_NOTICES.md` for details, and `LICENSE-gradecompass.txt` and `LICENSE-shadcn-svelte.txt` for their licenses.
 
-Waypoint is an independent, unofficial tool. It is not affiliated with or endorsed by GradeCompass or Edupoint Educational Systems LLC. StudentVUE and Synergy are trademarks of Edupoint.
+Cairn is an independent, unofficial tool. It is not affiliated with or endorsed by GradeCompass or Edupoint Educational Systems LLC. StudentVUE and Synergy are trademarks of Edupoint.
