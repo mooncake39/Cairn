@@ -37,12 +37,12 @@
 		clearCredentials();
 		clearGradebookCatalogFromLocalStorage();
 		resetGradebookState();
-		await goto('/login');
+		await goto('/');
 	}
 
 	async function leaveDemo() {
 		exitDemo();
-		await goto('/login');
+		await goto('/');
 	}
 
 	onMount(() => {

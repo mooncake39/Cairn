@@ -90,7 +90,7 @@
 
 	// The saved login no longer works (or is missing): back to the login page.
 	$effect(() => {
-		if (gradebookState.sessionExpired) void goto('/login?expired=1', { replaceState: true });
+		if (gradebookState.sessionExpired) void goto('/?expired=1', { replaceState: true });
 	});
 
 	// Data-layer messages, e.g. the current grading period changed.

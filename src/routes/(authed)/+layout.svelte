@@ -15,7 +15,7 @@
 	const demo = isDemo();
 
 	// Without a saved password there is no way to (re)start a server session.
-	if (!demo && !loadCredentials()?.password) void goto('/login', { replaceState: true });
+	if (!demo && !loadCredentials()?.password) void goto('/', { replaceState: true });
 </script>
 
 <svelte:boundary>

@@ -17,7 +17,7 @@ import {
 export const gradebookState = $state({}) as {
 	gradebookCatalog?: GradebookCatalog;
 	loadingError?: unknown;
-	/** Set when the user must log in again; the page should send them to /login. */
+	/** Set when the user must log in again; the page should send them to the login page (/). */
 	sessionExpired?: boolean;
 	/** Informational message, e.g. the current grading period changed. */
 	notice?: string;
