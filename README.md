@@ -3,6 +3,7 @@
 A self-hosted grade viewer and calculator for StudentVUE. Log in with your district account to see your grades for every class, how each assignment moved them, and what you'd need on the next test.
 
 Website: https://cairngrades.org
+
 Source: https://github.com/mooncake39/Cairn
 
 ## Features
